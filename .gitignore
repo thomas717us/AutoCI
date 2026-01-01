@@ -1,0 +1,41 @@
+# >>> autoci begin (managed block) >>>
+# Deny-by-default: ignore the whole working tree, then re-admit only what is
+# meant to be public. The encrypted vault IS the published form of this
+# repository. A new secret-bearing directory is therefore ignored
+# automatically; a deny-list would have published it.
+/*
+
+# The encrypted vault: opaque blobs plus a public config. Safe to publish.
+!/.autoci/
+# The second line is not redundant. Re-admitting the directory does not
+# re-admit paths inside it that an EARLIER rule already excluded, and Git will
+# not re-include a file whose parent directory is excluded. A pre-existing
+# line as ordinary as "store/" or "*.aci" -- meant for a build directory --
+# therefore swallowed the entire object store, leaving a vault that looks
+# healthy locally and is empty for everyone else. With the plaintext purged,
+# that is unrecoverable.
+!/.autoci/**
+
+# Workflows must be readable by GitHub Actions, so they stay in cleartext.
+# Never put a secret in here; use repository secrets instead.
+!/.github/
+
+# Housekeeping files that are meant to be public. These must stay in step with
+# DefaultExcludes in internal/vault/config.go: a path that is excluded from
+# encryption but not re-admitted here would be neither encrypted nor
+# committed, so it would simply vanish from the published repository.
+!/.gitignore
+!/README.md
+!/LICENSE
+!/LICENSE.*
+!/COPYING
+!/COPYING.*
+
+# Decrypted run logs must never be committed.
+/.autoci/logs/*.txt
+/.autoci/logs/*.log
+
+# Local key material, if you ever write it to a file. Belongs nowhere near Git.
+*.autoci-key
+autoci.key
+# <<< autoci end <<<
