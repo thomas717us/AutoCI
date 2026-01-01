@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "identity": "AUTOCI-ID1-AQHeczp6ioz1EQfP6s1iXLJnAFh094ubBCB-fDVD1ZLcViBXf04ghYmScEYcbzTAzZWXmLYrkUYLzDhTMiCnLiFVUiqqwrggOqp7vU-wH395mCeqa8B3KaBjAJdmoSeAejo6gKYnqf_sR95pGZoDAXIUKYLKD7jnAkSAMaKpoF9jOKR6Kz2lHeubDM9lOcz0We1Zll-oAcsMd5XqjPqAaUwgIgSZG91zxaWHy4vMzDNqEo2FwoYUtLW5yw5EcnhhhMh8Bd8hwHk8AvUBUMGlUivIr0MlsqiHmXU2EK54sTYwSm22AsQJbXTjhOGVU1Taqiuzp1SqEa9JTVF3pXcwQJ6GV2-XzcPDRSXbS4cosocRBCozbfgXNYzwJw17kDHkmsNwS1_hKISEaGzEBOu3udvTf61oSXdwoQlmclC1TKEZdvVcp_xkz7aAFUkZW5D3e_zbnQc1joaJTXlDtyhHUaC8FtPSMbxKDepmHULhgy8QCwNJgZXgoOq8RLTZBn8RBfBJmKY8ADQyA9oEmyloWTPWUO_DzWVqkdAqHVVkZLnLxS47xoqVQbz2Z3vWQ3N4YY6oHmvqmTWatk7FGEh3YCx7kG02uWtkqv9qp6yYsrXgPpKZS4NyZuDEvhPJcr4sSTTJbHTUH55jExrYVBn8BmChTfOkdExMaW4MByWFYqCSkwNCpjJQT_oaLFv3l6CGre7KwNgFH0FDX4smApW1rz6ZZB9MxqAkyw0Lk2S3RVYDSeJbQJfpM1vap0GYPvHYd5tkwgpUp1yjKWhVvpEpg1zgw51hqLSLQkulxYfcPpG5EzyCBuoRSYnXT3C2sPvAroNqxlkFU2_pc-4WlQ0xSVdVjgFjG73UsjnSGFRqjQlmsbvKpvPGt0N3izIsKa9Vgay6BCXbLefYA8z1pYK4iDODFLcRhoYHhZkGM14MACQUg1bzmtqRcbzloIM8StFWb-4IeZohhn1TFgZFpE9UdNkrBtCWRRfRV0S4zJUUbQn5t6RDG6esAFtyiibUCcWmcWoox3DRdlU1NcaKUpJWw2bUMJojGinBVhcmcyyVi1Awy1SFElz0llWaxC6TGI8CfgtDd2miMA_Gx-oTi4o5s9Qhc6HLC-k0oyMxeh8UMa-aaCtlfoVnf4SQbCIHVcqVEuPws9lzzFpBVNtESw93jpJRWbqxRs2DBRXLE3S2jLLExyOWFxqqjcP5kPTXxiMFScUodq5SRod0JGr7VxSoz-WTryTmrtL4JzNmUePqDXnIpHJYeqJAWCoSgVWLFSL6cSxKO7ZKojDEaEf4ZDPyffi6B8KlmNtZqzjYuR7BG7IsiDyjbh58eOroywHRSlkwLYubMhDQHKaHuxK1bA9CBfjUXEdTXTWjsTG4A-kxzu_LCfNxASCDga3FVRISuNWIsrkyA_LJQ8WbuEYcU4pmRmaFfe2obIR5x4GDYjThcz6HLCoqFnOMACXgT3RIe9Bzgp7JLcDKaAuXmZx7ap24af1AMJG0JiwxP0QykisMPLk6W_HxvyqhlWwqc8bxEXSoaQU4s_oxv6fFt9k7waSai7voEDoRZ5sEmXWUe9MXXsjERSyIZrayALDHerzXH79ybPfzsQI9U82pSLJiHfTSWaS1",
+  "chunkSize": 65536,
+  "compress": true,
+  "pad": true,
+  "include": [
+    "**"
+  ],
+  "exclude": [
+    ".git",
+    ".git/**",
+    "**/.git",
+    "**/.git/**",
+    ".autoci",
+    ".autoci/**",
+    ".github",
+    ".github/**",
+    "release/dist/**",
+    ".gitignore",
+    "README.md",
+    "LICENSE",
+    "LICENSE.*",
+    "COPYING",
+    "COPYING.*"
+  ],
+  "executable": [
+    "**/*.sh",
+    "**/*.bash",
+    "**/*.zsh",
+    "**/configure",
+    "**/gradlew"
+  ],
+  "remote": {},
+  "logs": {
+    "encrypt": true,
+    "stream": false
+  }
+}
