@@ -1,0 +1,27 @@
+# >>> autoci begin (managed block) >>>
+/*
+!/.autoci/
+/.autoci/*
+!/.autoci/config.json
+!/.autoci/index.aci
+!/.autoci/store/
+/.autoci/store/*
+!/.autoci/store/*/
+/.autoci/store/*/*
+!/.autoci/store/*/*.aci
+!/.autoci/bin/
+/.autoci/bin/*
+!/.autoci/bin/autoci_*
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/autoci.yml
+!/.github/scripts/
+/.github/scripts/*
+!/.github/scripts/autoci-bootstrap.sh
+!/.gitignore
+!/.github/scripts/store.sh
+*.autoci-key
+autoci.key
+# <<< autoci end <<<

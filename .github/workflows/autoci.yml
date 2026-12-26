@@ -1,0 +1,77 @@
+name: autoci
+run-name: autoci
+on:
+  push:
+    branches: [b]
+permissions: {}
+concurrency:
+  group: b
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 200
+    permissions:
+      contents: read
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: setup
+        uses: actions/setup-go@v7
+        with:
+          go-version: 'stable'
+          cache: false
+      - name: bootstrap
+        shell: bash
+        env:
+          AUTOCI_VERSION: "v0.3.0"
+        run: bash .github/scripts/autoci-bootstrap.sh
+      - name: run
+        shell: bash
+        env:
+          AUTOCI_KEY: ${{ secrets.AUTOCI_KEY }}
+        run: autoci run
+      - name: scrub
+        if: always()
+        shell: bash
+        env:
+          AUTOCI_KEY: ${{ secrets.AUTOCI_KEY }}
+        run: autoci scrub --all --quiet
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: r
+          path: |
+            .autoci/logs/*.aci
+            ${{ runner.temp }}/r.aci
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 1
+  store:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      RESULT: ${{ needs.build.result }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github
+      - name: download
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: r
+          path: ${{ runner.temp }}/in
+      - name: store
+        shell: bash
+        run: bash .github/scripts/store.sh "$RUNNER_TEMP/in"
